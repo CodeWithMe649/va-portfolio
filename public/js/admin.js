@@ -1,0 +1,11 @@
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(u,m='GET',b){const r=await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});const j=await r.json().catch(()=>({}));if(!r.ok)throw Object.assign(new Error(j.error||'Error'),{status:r.status});return j}
+function loginView(err=''){$('#v').innerHTML=`<form id="f" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px"><input type="password" id="pw" placeholder="Admin password" required><button class="pill fill">Sign in</button></form><p class="note" style="margin-top:10px;color:var(--wine)">${esc(err)}</p>`;
+ $('#f').onsubmit=async e=>{e.preventDefault();try{await api('/api/admin/login','POST',{password:$('#pw').value});load()}catch(x){loginView(x.message)}}}
+async function load(){try{const[s,m]=await Promise.all([api('/api/admin/stats'),api('/api/admin/messages')]);
+ $('#v').innerHTML=`<div class="stats">${[['Visits',s.visits],['Messages',s.messages],['Unread',s.unread],['AI chats',s.ai_chats],['Inbox demos',s.triage_runs]].map(([l,v])=>`<div class="stat"><b>${v}</b><small>${l}</small></div>`).join('')}</div>
+ <p class="note">AI mode: <b>${s.ai}</b> ${s.ai==='demo'?'(set ANTHROPIC_API_KEY to go live)':''} · <a href="#" id="lo">Sign out</a></p><br>
+ ${m.map(x=>`<div class="m ${x.read?'':'new'}"><b>${esc(x.name)}</b> · <a href="mailto:${esc(x.email)}">${esc(x.email)}</a> <small style="color:var(--muted)">${new Date(x.created).toLocaleString()}</small><p>${esc(x.message)}</p><div class="row">${x.read?'':`<button class="pill sm" data-r="${x.id}">Mark read</button>`}<button class="pill sm" data-d="${x.id}">Delete</button></div></div>`).join('')||'<p class="note">No messages yet.</p>'}`;
+ $('#lo').onclick=async e=>{e.preventDefault();await api('/api/admin/logout','POST');loginView()}}catch(e){e.status===401?loginView():$('#v').textContent=e.message}}
+document.addEventListener('click',async e=>{const r=e.target.closest('[data-r]'),d=e.target.closest('[data-d]');if(r){await api('/api/admin/messages/'+r.dataset.r+'/read','POST');load()}if(d&&confirm('Delete this message?')){await api('/api/admin/messages/'+d.dataset.d,'DELETE');load()}});
+load();

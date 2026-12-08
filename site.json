@@ -1,0 +1,35 @@
+{
+ "name": "CHRISTIAN MANGIN",
+ "role": "Virtual Assistant",
+ "tagline": "Tech-savvy Administrative & Operations Virtual Assistant helping busy founders keep inboxes calm, documents clean, and digital tools running smoothly.",
+ "email": "christianppx@gmail.com",
+ "location": "Davao City, Philippines · Remote, worldwide",
+ "availability": "Monday to Friday, flexible hours that overlap US, UK and AU time zones",
+ "response": "I reply within one business day",
+ "focus": ["inbox", "calendar", "CRM", "research", "customer support"],
+ "about": "I am a virtual assistant who turns scattered to-do lists into quiet, reliable systems. I manage inboxes and calendars, keep CRMs tidy, answer customers with warmth, and research the details that help busy founders decide faster. This is the place to tell your own story in your own words: where you started, what you have learned, and the kind of clients you love working with.",
+ "services": [
+  {"t": "Inbox & calendar management", "d": "Triage, drafted replies, scheduling across time zones, and reminders so nothing slips."},
+  {"t": "Customer support", "d": "Friendly, on-brand replies by email and chat, with clear escalation notes for the owner."},
+  {"t": "CRM & data entry", "d": "Clean contact records, tidy pipelines, and accurate spreadsheets you can trust."},
+  {"t": "AI-assisted workflow & content support", "d": "Drafting emails, summaries, and templates using ChatGPT/Claude."},
+  {"t": "Basic website updates & tech support", "d": "Updating site content, testing links, and managing simple web tools."},
+  {"t": "Document formatting & SOP creation", "d": "Converting, cleaning, and organizing PDFs, Word docs, and Notion guides."}
+ ],
+ "tools": ["Google Workspace", "Microsoft 365", "Notion", "Slack", "Trello", "Asana", "HubSpot", "Zoho", "Canva", "Calendly", "Zoom", "QuickBooks", "Zapier", "ChatGPT & Claude"],
+ "projects": [
+  {"id": 1, "": true, "title": "Inbox Zero System", "tag": "Email & calendar", "summary": "A labeling and templates setup that made a founder's inbox manageable.", "problem": "Hundreds of unread emails and missed follow-ups.", "process": "Built labels, saved replies and a twice-daily triage routine, then trained the client on a two-minute daily review.", "result": "An inbox that stays clear, with follow-ups tracked in one place."},
+  {"id": 2, "": true, "title": "CRM Clean-up & Pipeline", "tag": "CRM & data", "summary": "Merged duplicates and standardized deal stages in a growing sales pipeline.", "problem": "Duplicate contacts and unclear deal stages.", "process": "Audited records, defined stages with the owner, cleaned the data and documented the rules.", "result": "One trustworthy pipeline and a weekly report the owner actually reads."},
+  {"id": 3, "": true, "title": "Support Playbook", "tagline": "", "tag": "Customer support", "summary": "A friendly reply library and escalation guide for a small online shop.", "problem": "Slow, inconsistent answers to common customer questions.", "process": "Collected recurring questions, wrote on-brand templates and an escalation checklist.", "result": "Faster, consistent replies and fewer issues landing on the owner."},
+  {"id": 4, "": true, "title": "Launch Week Coordination", "tag": "Events & scheduling", "summary": "Scheduling, reminders and logistics for a four-day online launch.", "problem": "Many moving parts across guests, sessions and time zones.", "process": "Created a master schedule, automated reminders and a daily checklist.", "result": "A smooth launch with every session and guest accounted for."}
+ ],
+ "experience": [
+  {"when": "2026 – Present", "role": "Aspiring Virtual Assistant", "org": "Independent Projects & Simulation", "note": "Built mock inbox management, calendar scheduling, and CRM workflows using Google Workspace, Notion, and HubSpot."},
+  {"when": "2024 – 2026", "role": "Research & Documentation Coordinator", "org": "Academic", "note": "Managed team schedules, organized research data in spreadsheets, and drafted formal documentation under strict deadlines."},
+  {"when": "2026", "role": "Virtual Assistance & Digital Operations Training", "org": "Self-Paced", "note": "Trained in email triage, SOP creation, spreadsheet automation, and AI-assisted productivity tools."}
+ ],
+ "testimonials": [
+  {"sample": true, "q": "Consistently reliable with deadlines and documentation. Always keeps group deliverables organized and easy to track.", "by": "Project Lead"},
+  {"sample": true, "q": "Quick to learn new digital tools, communicates clearly, and follows through without needing constant reminders.", "by": "Academic Adviser"}
+ ]
+}
