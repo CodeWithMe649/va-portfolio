@@ -1,8 +1,7 @@
-const express=require('express'),Database=require('better-sqlite3'),crypto=require('crypto'),path=require('path'),fs=require('fs'),nodemailer=require('nodemailer');
+const express=require('express'),Database=require('better-sqlite3'),crypto=require('crypto'),path=require('path'),fs=require('fs');
 const PORT=process.env.PORT||3000,SECRET=process.env.SECRET||'change-this-secret',ADMIN_PASSWORD=process.env.ADMIN_PASSWORD||'changeme123';
 const KEY=process.env.ANTHROPIC_API_KEY,MODEL=process.env.ANTHROPIC_MODEL||'claude-sonnet-5-5';
-const GMAIL_USER=process.env.GMAIL_USER||'christianppx@gmail.com',GMAIL_PASS=process.env.GMAIL_PASS;
-const mailer=nodemailer.createTransport({service:'gmail',auth:{user:GMAIL_USER,pass:GMAIL_PASS}});
+const RESEND_KEY=process.env.RESEND_API_KEY||'';
 const site=()=>JSON.parse(fs.readFileSync(path.join(__dirname,'site.json'),'utf8'));
 fs.mkdirSync(path.join(__dirname,'data'),{recursive:true});
 const db=new Database(path.join(__dirname,'data','portfolio.db'));db.pragma('journal_mode=WAL');
@@ -45,7 +44,20 @@ app.post('/api/contact',H(async(q,s)=>{if(!ok(q.ip,'c',5,36e5))return s.status(4
  if(!name||!/^\S+@\S+\.\S+$/.test(email||'')||!message||message.length<5)return s.status(400).json({error:'Please add your name, a valid email and a message.'});
  const cleanName=String(name).slice(0,80),cleanEmail=String(email).slice(0,120),cleanMsg=String(message).slice(0,2000);
  db.prepare('INSERT INTO messages(name,email,message,created) VALUES(?,?,?,?)').run(cleanName,cleanEmail,cleanMsg,new Date().toISOString());
- await mailer.sendMail({from:`"Portfolio Inquiry" <${GMAIL_USER}>`,to:GMAIL_USER,replyTo:cleanEmail,subject:`New Portfolio Message from ${cleanName}`,text:`Name: ${cleanName}\nEmail: ${cleanEmail}\n\nMessage:\n${cleanMsg}`});
+ if(RESEND_KEY){
+  const r=await fetch('https://api.resend.com/emails',{
+   method:'POST',
+   headers:{Authorization:`Bearer ${RESEND_KEY}`,'Content-Type':'application/json'},
+   body:JSON.stringify({
+    from:'Portfolio Contact <onboarding@resend.dev>',
+    to:['christianppx@gmail.com'],
+    reply_to:cleanEmail,
+    subject:`New Portfolio Message from ${cleanName}`,
+    text:`Name: ${cleanName}\nEmail: ${cleanEmail}\n\nMessage:\n${cleanMsg}`
+   })
+  });
+  if(!r.ok)console.error('Resend error:',await r.text());
+ }
  s.json({ok:1})}));
 app.post('/api/ai/chat',H(async(q,s)=>{if(!ok(q.ip,'ai',25,36e5))return s.status(429).json({error:'Demo limit reached for now. Please email instead.'});
  let m=(Array.isArray(q.body.messages)?q.body.messages:[]).slice(-8).map(x=>({role:x.role==='assistant'?'assistant':'user',content:String(x.content||'').slice(0,600)}));
